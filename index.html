@@ -171,7 +171,7 @@ function copySync(text){
 document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',()=>{
  const text=MSGS[+btn.dataset.i];
  const done=ok=>{
-   btn.textContent=ok?'اتنسخ ✓':'اضغطي مطوّلًا للنسخ';
+   btn.textContent=ok?'Copied':'اضغطي مطوّلًا للنسخ';
    btn.classList.toggle('done',ok);
    clearTimeout(btn._t);
    btn._t=setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('done');},2000);
