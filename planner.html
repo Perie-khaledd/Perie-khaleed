@@ -91,14 +91,14 @@ progress{width:100%;height:18px}small{color:#5a6b8c}
 </div>
 <p id="starsBar"></p>
 <div class="row">
- <button class="actbtn" onclick="doAct('water')">💧 اشرب مية</button>
- <button class="actbtn" onclick="doAct('pray')">🕌 أصلي</button>
- <button class="actbtn" onclick="doAct('work')">💻 أشتغل</button>
+ <button class="actbtn" data-act="water">💧 اشرب مية</button>
+ <button class="actbtn" data-act="pray">🕌 أصلي</button>
+ <button class="actbtn" data-act="work">💻 أشتغل</button>
 </div>
 <div class="row" style="margin-top:8px">
- <button class="actbtn" onclick="doAct('study')">📚 أذاكر</button>
- <button class="actbtn" onclick="doAct('rest')">🛋️ أرتاح</button>
- <button class="actbtn" onclick="doAct('sleep')">😴 أنام</button>
+ <button class="actbtn" data-act="study">📚 أذاكر</button>
+ <button class="actbtn" data-act="rest">🛋️ أرتاح</button>
+ <button class="actbtn" data-act="sleep">😴 أنام</button>
 </div>
 <div class="row" style="margin-top:12px"><span>لون الطرحة:</span><span id="hijabs"></span></div>
 <div class="row"><span>لون الفستان:</span><span id="dresses"></span></div>
@@ -138,14 +138,20 @@ progress{width:100%;height:18px}small{color:#5a6b8c}
 <small style="text-align:center">كل بياناتك بتتحفظ على جهازك بس 💙💛</small>
 </div>
 <script>
-let S=JSON.parse(localStorage.getItem('periePlanner')||'{}');
+const LS={get(){try{return localStorage.getItem('periePlanner')}catch(e){return null}},
+ set(v){try{localStorage.setItem('periePlanner',v)}catch(e){}}};
+let S={};try{S=JSON.parse(LS.get()||'{}')||{}}catch(e){S={}}
 S={face:S.face||'🧕',acc:S.acc||'⭐',name:S.name||'',hijab:S.hijab||'#ffd21f',dress:S.dress||'#1457d9',
  stars:S.stars||0,eng:S.eng||{known:[],quiz:0},
  habits:S.habits||[{t:'أشرب مية 💧',days:[]},{t:'أمشي 10 دقايق 🚶‍♀️',days:[]}],
  tasks:S.tasks||[],goals:S.goals||[],notes:S.notes||''};
+if(!Array.isArray(S.habits))S.habits=[];if(!Array.isArray(S.tasks))S.tasks=[];
+if(!Array.isArray(S.goals))S.goals=[];if(!S.eng||!Array.isArray(S.eng.known))S.eng={known:[],quiz:0};
+S.habits=S.habits.filter(h=>h&&typeof h.t=='string').map(h=>({t:h.t,days:Array.isArray(h.days)?h.days:[]}));
+S.tasks=S.tasks.filter(t=>t&&typeof t.t=='string');S.goals=S.goals.filter(g=>g&&typeof g.t=='string');
 const today=new Date().toISOString().slice(0,10);
 const $=id=>document.getElementById(id);
-function save(r=true){localStorage.setItem('periePlanner',JSON.stringify(S));if(r)render()}
+function save(r=true){LS.set(JSON.stringify(S));if(r)render()}
 /* ===== الحركة ===== */
 const ACTS={
  water:{x:4,cls:'drink',prop:'🥤',msg:'يلا نشرب مية 💧 جسمك هيشكرك!'},
@@ -223,7 +229,8 @@ function toggleHabit(i,on){const h=S.habits[i];h.days=on?[...new Set([...h.days,
 function addTask(){const v=$('task').value.trim();if(v){S.tasks.push({t:v,time:$('time').value,done:false});$('task').value='';save()}}
 function toggleTask(i,on){S.tasks[i].done=on;save();if(on)celebrate(S.tasks[i].t)}
 function addGoal(){const v=$('goal').value.trim();if(v){S.goals.push({t:v,done:false});$('goal').value='';save()}}
+document.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click',()=>doAct(b.dataset.act)));
 $('phraseEn').textContent=phraseNow.en;$('phraseAr').textContent=phraseNow.ar;
-render();showWord();
+try{render()}catch(e){}try{showWord()}catch(e){}
 setInterval(()=>{if(!busy&&Math.random()<.5)say(['أنا هنا مستنياكي 💙','يلا نخلّص حاجة صغيرة؟ ⭐','إنتي قدها يا بطلة 💪','اشربي مية وخدي نفس 💧'][Math.floor(Math.random()*4)])},45000);
 </script></body></html>
