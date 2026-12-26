@@ -1,35 +1,126 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>بلانر بيري 🌟</title>
+<title>بيت بيري 🌟</title>
 <style>
 :root{--blue:#1457d9;--deep:#0b2f6e;--yellow:#ffd21f;--cream:#fff8e1;--ink:#14213d}
 *{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
 body{margin:0;background:linear-gradient(160deg,#eaf2ff,#fff8e1 60%);color:var(--ink);min-height:100vh}
-header{background:var(--blue);color:#fff;padding:22px 16px;text-align:center;border-bottom:6px solid var(--yellow)}
-header h1{margin:0;font-size:32px}header p{margin:6px 0 0;opacity:.9}
-.wrap{max-width:900px;margin:auto;padding:16px;display:grid;gap:16px}
+header{background:var(--blue);color:#fff;padding:18px 16px;text-align:center;border-bottom:6px solid var(--yellow)}
+header h1{margin:0;font-size:30px}header p{margin:6px 0 0;opacity:.92}
+.wrap{max-width:900px;margin:auto;padding:14px;display:grid;gap:16px}
 .card{background:#fff;border:3px solid var(--blue);border-radius:20px;padding:16px;box-shadow:0 6px 0 var(--yellow)}
 .card h2{margin:0 0 12px;color:var(--deep)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-input,select,textarea{padding:10px;border:2px solid #c9d8f5;border-radius:12px;font-size:16px;flex:1;min-width:120px}
-button{background:var(--yellow);border:2px solid var(--deep);border-radius:12px;padding:10px 16px;font-weight:bold;cursor:pointer;font-size:15px}
-button.blue{background:var(--blue);color:#fff}
+input,textarea{padding:10px;border:2px solid #c9d8f5;border-radius:12px;font-size:16px;flex:1;min-width:110px}
+button{background:var(--yellow);border:2px solid var(--deep);border-radius:12px;padding:10px 14px;font-weight:bold;cursor:pointer;font-size:15px}
+button.blue{background:var(--blue);color:#fff}button:active{transform:scale(.96)}
 .item{display:flex;gap:10px;align-items:center;background:var(--cream);border-radius:12px;padding:10px;margin:8px 0}
-.item.done{opacity:.55}.item.done .t{text-decoration:line-through}
-.item .t{flex:1}.del{background:#ffe1e1;border-color:#c33;color:#c33;padding:4px 10px}
-.streak{background:var(--blue);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px}
-#avatar{font-size:110px;text-align:center;line-height:1.1;background:radial-gradient(circle,#fff3b0,#eaf2ff);border-radius:18px;padding:10px}
-.opt{font-size:26px;padding:6px 10px;background:#fff}
-.opt.sel{background:var(--yellow)}
-progress{width:100%;height:18px}
-small{color:#5a6b8c}
+.item.done{opacity:.55}.item.done .t{text-decoration:line-through}.item .t{flex:1}
+.del{background:#ffe1e1;border-color:#c33;color:#c33;padding:4px 10px}
+.streak{background:var(--blue);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;white-space:nowrap}
+.opt{font-size:22px;padding:5px 9px;background:#fff}.opt.sel{background:var(--yellow)}
+progress{width:100%;height:18px}small{color:#5a6b8c}
+/* ===== البيت ===== */
+#room{position:relative;height:340px;border-radius:18px;overflow:hidden;border:3px solid var(--deep);
+ background:linear-gradient(#bfe0ff 0 62%,#f3d9a4 62% 100%)}
+#room:before{content:"";position:absolute;inset:62% 0 0;background:repeating-linear-gradient(90deg,#eec27f 0 46px,#e3b96e 46px 48px)}
+.win{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:110px;height:96px;background:linear-gradient(#fff8c9,#aee2ff);border:6px solid #fff;border-radius:12px;box-shadow:0 4px 10px #0003}
+.win:after{content:"☀️";position:absolute;top:4px;right:8px;font-size:26px}
+.spot{position:absolute;bottom:52px;font-size:54px;filter:drop-shadow(0 4px 3px #0003);z-index:1}
+.spot small{display:block;font-size:12px;text-align:center;background:#fffcc;border-radius:8px;padding:1px 4px;color:var(--deep);font-weight:bold}
+#sp-water{left:3%}#sp-pray{left:27%}#sp-desk{right:24%}#sp-bed{right:2%}
+.rug{position:absolute;bottom:26px;left:22%;width:56%;height:34px;background:radial-gradient(ellipse,#ffd21f,#ffb703);border-radius:50%;opacity:.85}
+#girl{position:absolute;bottom:44px;left:45%;width:92px;z-index:3;transition:left 1.4s ease-in-out;text-align:center}
+#girl .body{animation:bob 2.2s ease-in-out infinite;transform-origin:50% 90%}
+#girl.walk .body{animation:walk .32s ease-in-out infinite}
+#girl.drink .body{animation:drink 1s ease-in-out 3}
+#girl.pray .body{animation:pray 1.6s ease-in-out 3}
+#girl.work .body{animation:type .28s ease-in-out infinite}
+#girl.study .body{animation:bob 1.2s ease-in-out infinite}
+#girl.rest .body{animation:bob 3.4s ease-in-out infinite}
+#girl.sleep .body{animation:sleep 2.6s ease-in-out infinite}
+#girl.celebrate .body{animation:jump .45s ease-in-out 4}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes walk{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes drink{0%,100%{transform:rotate(0)}40%{transform:rotate(-13deg) translateY(-3px)}}
+@keyframes pray{0%,100%{transform:rotate(0)}45%,70%{transform:rotate(38deg) translateY(10px)}}
+@keyframes type{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@keyframes sleep{0%,100%{transform:rotate(0)}50%{transform:rotate(6deg) translateY(3px)}}
+@keyframes jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px) rotate(-4deg)}}
+#prop{position:absolute;top:-6px;inset-inline-end:-16px;font-size:34px;opacity:0;transition:.3s}
+#girl.act #prop{opacity:1}
+#bubble{position:absolute;top:12px;inset-inline-start:12px;max-width:72%;background:#fff;border:3px solid var(--blue);
+ border-radius:16px;padding:8px 12px;font-weight:bold;color:var(--deep);z-index:4;box-shadow:0 4px 0 var(--yellow)}
+#starsBar{font-size:19px;font-weight:bold;color:var(--deep)}
+.burst{position:absolute;font-size:24px;z-index:5;pointer-events:none;animation:burst 1.3s ease-out forwards}
+@keyframes burst{to{transform:translateY(-90px) rotate(40deg);opacity:0}}
+.actbtn{flex:1;min-width:96px;font-size:17px;padding:13px 8px}
+/* ===== إنجليزي ===== */
+.flash{background:linear-gradient(150deg,var(--blue),var(--deep));color:#fff;border-radius:18px;padding:26px 16px;text-align:center;min-height:190px}
+.flash .w{font-size:42px;font-weight:800;direction:ltr}
+.flash .m{font-size:26px;color:var(--yellow);font-weight:bold;margin-top:8px}
+.flash .e{font-size:17px;opacity:.95;margin-top:10px;direction:ltr}
+.phrase{background:var(--cream);border:2px dashed var(--blue);border-radius:14px;padding:12px;text-align:center}
+.phrase b{direction:ltr;display:block;font-size:21px;color:var(--deep)}
+.quizopt{display:block;width:100%;margin:8px 0;background:#fff;text-align:right}
+.quizopt.right{background:#c9f7c9}.quizopt.wrong{background:#ffd6d6}
 </style></head><body>
-<header><h1>🌟 بلانر بيري</h1><p>مساحتك الصغيرة لتنظيم يومك وعاداتك على مزاجك</p></header>
+<header><h1>🏠 بيت بيري</h1><p>بيري الصغيرة عايشة هنا… حرّكيها وخلّيها تخلّص يومك معاكي 💙💛</p></header>
 <div class="wrap">
-<section class="card"><h2>👧 شخصيتك</h2><div id="avatar">🧕</div>
-<div class="row" id="faces"></div>
-<div class="row" id="accs"></div>
-<div class="row"><input id="name" placeholder="اسمك أو لقبك"><button class="blue" onclick="saveName()">حفظ</button></div>
+
+<section class="card"><h2>🏠 أوضة بيري الصغيرة</h2>
+<div id="room">
+ <div class="win"></div><div class="rug"></div>
+ <div class="spot" id="sp-water">🚰<small>المية</small></div>
+ <div class="spot" id="sp-pray">🕌<small>الصلاة</small></div>
+ <div class="spot" id="sp-desk">💻<small>الشغل</small></div>
+ <div class="spot" id="sp-bed">🛏️<small>الراحة</small></div>
+ <div id="bubble">أهلًا! دوسي على أي زرار وأنا هتحرك 🏃‍♀️</div>
+ <div id="girl"><div class="body">
+  <svg viewBox="0 0 100 130" width="92">
+   <ellipse cx="50" cy="126" rx="26" ry="5" fill="#0002"/>
+   <path id="dress" d="M50 62 L28 122 Q50 130 72 122 Z" fill="#1457d9"/>
+   <circle cx="34" cy="86" r="8" fill="#ffd9b3"/><circle cx="66" cy="86" r="8" fill="#ffd9b3"/>
+   <circle id="hijab" cx="50" cy="40" r="30" fill="#ffd21f"/>
+   <ellipse cx="50" cy="44" rx="20" ry="22" fill="#ffd9b3"/>
+   <circle cx="43" cy="42" r="2.6" fill="#14213d"/><circle cx="57" cy="42" r="2.6" fill="#14213d"/>
+   <circle cx="37" cy="50" r="4" fill="#ffb3c1" opacity=".8"/><circle cx="63" cy="50" r="4" fill="#ffb3c1" opacity=".8"/>
+   <path d="M43 53 Q50 59 57 53" stroke="#c2543a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+   <text id="accTxt" x="72" y="22" font-size="20">⭐</text>
+  </svg>
+ </div><div id="prop">💧</div></div>
+</div>
+<p id="starsBar"></p>
+<div class="row">
+ <button class="actbtn" onclick="doAct('water')">💧 اشرب مية</button>
+ <button class="actbtn" onclick="doAct('pray')">🕌 أصلي</button>
+ <button class="actbtn" onclick="doAct('work')">💻 أشتغل</button>
+</div>
+<div class="row" style="margin-top:8px">
+ <button class="actbtn" onclick="doAct('study')">📚 أذاكر</button>
+ <button class="actbtn" onclick="doAct('rest')">🛋️ أرتاح</button>
+ <button class="actbtn" onclick="doAct('sleep')">😴 أنام</button>
+</div>
+<div class="row" style="margin-top:12px"><span>لون الطرحة:</span><span id="hijabs"></span></div>
+<div class="row"><span>لون الفستان:</span><span id="dresses"></span></div>
+<div class="row"><span>إكسسوار:</span><span id="accs"></span>
+<input id="name" placeholder="اسمك أو لقبك"><button class="blue" onclick="saveName()">حفظ</button></div>
 <p id="hello"></p></section>
+
+<section class="card" id="engCard"><h2>🇬🇧 إنجليزي بسرعة ⚡</h2>
+<div class="phrase"><small>جملة النهاردة</small><b id="phraseEn"></b><span id="phraseAr"></span>
+<div class="row" style="justify-content:center;margin-top:8px"><button onclick="speak(phraseNow.en)">🔊 اسمعيها</button></div></div>
+<h3>🃏 كلمات النهاردة (<span id="engProg"></span>)</h3>
+<div class="flash"><div class="w" id="fw"></div><div class="m" id="fm" style="display:none"></div><div class="e" id="fe" style="display:none"></div></div>
+<div class="row" style="margin-top:10px;justify-content:center">
+ <button onclick="speak(curWord().w)">🔊 النطق</button>
+ <button class="blue" onclick="flip()">👀 المعنى</button>
+ <button onclick="knowWord(true)">✅ عرفتها</button>
+ <button onclick="knowWord(false)">🔁 لسه</button>
+ <button onclick="nextWord()">⏭️ اللي بعدها</button>
+</div>
+<h3>🎯 كويز سريع</h3><div id="quiz"></div>
+<button class="blue" onclick="newQuiz()">ابدئي كويز</button> <b id="quizScore"></b>
+</section>
 
 <section class="card"><h2>✅ عاداتي</h2>
 <div class="row"><input id="habit" placeholder="عادة جديدة… مثال: أشرب مية"><button onclick="addHabit()">➕ ضيفي</button></div>
@@ -43,33 +134,96 @@ small{color:#5a6b8c}
 <section class="card"><h2>🎯 أهدافي وملاحظاتي</h2>
 <div class="row"><input id="goal" placeholder="هدف جديد…"><button onclick="addGoal()">➕ ضيفي</button></div>
 <div id="goals"></div>
-<textarea id="notes" rows="4" placeholder="اكتبي أي حاجة هنا… بتتحفظ لوحدها" oninput="S.notes=this.value;save()"></textarea></section>
+<textarea id="notes" rows="4" placeholder="اكتبي أي حاجة هنا… بتتحفظ لوحدها" oninput="S.notes=this.value;save(false)"></textarea></section>
 <small style="text-align:center">كل بياناتك بتتحفظ على جهازك بس 💙💛</small>
 </div>
 <script>
 let S=JSON.parse(localStorage.getItem('periePlanner')||'{}');
-S={face:S.face||'🧕',acc:S.acc||'⭐',name:S.name||'',habits:S.habits||[{t:'أشرب مية 💧',days:[]},{t:'أمشي 10 دقايق 🚶‍♀️',days:[]}],tasks:S.tasks||[],goals:S.goals||[],notes:S.notes||''};
+S={face:S.face||'🧕',acc:S.acc||'⭐',name:S.name||'',hijab:S.hijab||'#ffd21f',dress:S.dress||'#1457d9',
+ stars:S.stars||0,eng:S.eng||{known:[],quiz:0},
+ habits:S.habits||[{t:'أشرب مية 💧',days:[]},{t:'أمشي 10 دقايق 🚶‍♀️',days:[]}],
+ tasks:S.tasks||[],goals:S.goals||[],notes:S.notes||''};
 const today=new Date().toISOString().slice(0,10);
-function save(){localStorage.setItem('periePlanner',JSON.stringify(S));render()}
+const $=id=>document.getElementById(id);
+function save(r=true){localStorage.setItem('periePlanner',JSON.stringify(S));if(r)render()}
+/* ===== الحركة ===== */
+const ACTS={
+ water:{x:4,cls:'drink',prop:'🥤',msg:'يلا نشرب مية 💧 جسمك هيشكرك!'},
+ pray:{x:28,cls:'pray',prop:'🤲',msg:'وقت الصلاة 🕌 ربنا يتقبل منك يا بيري'},
+ work:{x:58,cls:'work',prop:'⌨️',msg:'يلا نشتغل 💻 خطوة صغيرة كل يوم تعمل فرق كبير'},
+ study:{x:58,cls:'study',prop:'📖',msg:'وقت المذاكرة 📚 خمس دقايق بس وهنبقى أشطر'},
+ rest:{x:80,cls:'rest',prop:'☕',msg:'استراحة مستحقة 🛋️ اشحني طاقتك'},
+ sleep:{x:82,cls:'sleep',prop:'💤',msg:'تصبحي على خير 😴 بكرة يوم جديد وحلو'}};
+let busy=false;
+function say(m){$('bubble').textContent=m}
+function burst(){const room=$('room'),g=$('girl');
+ for(let i=0;i<7;i++){const s=document.createElement('span');s.className='burst';s.textContent=['⭐','💛','✨'][i%3];
+  s.style.left=(g.offsetLeft+10+i*11)+'px';s.style.bottom='150px';room.appendChild(s);setTimeout(()=>s.remove(),1350)}}
+function doAct(k){const a=ACTS[k],g=$('girl');if(busy)return;busy=true;
+ g.className='walk';g.style.left=a.x+'%';say('جاية أهووو 🏃‍♀️💨');
+ setTimeout(()=>{g.className='act '+a.cls;$('prop').textContent=a.prop;say(a.msg);
+  S.stars++;save(false);$('starsBar').textContent='⭐ نجومك: '+S.stars+' — كل خطوة بتقربك لهدفك!';
+  setTimeout(()=>{burst();g.className='celebrate';say('برافو عليكي يا بطلة! 🎉⭐');
+   setTimeout(()=>{g.className='';busy=false},1900)},2600)},1450);
+ if(k=='study')setTimeout(()=>$('engCard').scrollIntoView({behavior:'smooth'}),900);}
+function actForText(t){t=t||'';
+ if(/مية|ماء|شرب/.test(t))return'water';if(/صل|اصلي|أصلي/.test(t))return'pray';
+ if(/شغل|اشتغل|أشتغل|عمل/.test(t))return'work';if(/ذاكر|مذاكرة|انجليزي|إنجليزي|english/i.test(t))return'study';
+ if(/نوم|أنام|انام/.test(t))return'sleep';if(/راح|أرتاح|ارتاح/.test(t))return'rest';return null}
+function celebrate(t){const k=actForText(t);if(k){doAct(k)}else{const g=$('girl');g.className='celebrate';burst();
+ say(['برافو! خلصتي واحدة كمان 🎉','إنتي قدها يا بيري 💪⭐','خطوة جديدة لقدام، كمّلي! 🌟'][Math.floor(Math.random()*3)]);
+ S.stars++;save(false);renderStars();setTimeout(()=>g.className='',1900)}}
+function renderStars(){$('starsBar').textContent='⭐ نجومك: '+S.stars+' — كل مهمة تخلصيها بيري الصغيرة تحتفل بيكي!'}
+/* ===== إنجليزي ===== */
+const WORDS=[['achieve','يحقق','You can achieve your goals.'],['focus','يركز','Focus on one thing at a time.'],['habit','عادة','Small habits change your life.'],['daily','يومي','I practice English daily.'],['improve','يتحسن / يطوّر','I want to improve my English.'],['confident','واثق','Speak and be confident.'],['practice','يمارس / تدريب','Practice makes perfect.'],['progress','تقدم','Progress is progress, no matter how small.'],['schedule','جدول / موعد','Check your schedule.'],['task','مهمة','Finish this task first.'],['organize','ينظم','Organize your day.'],['summary','ملخص','Write a short summary.'],['file','ملف','Send me the file.'],['page','صفحة','One page is enough.'],['design','تصميم','I love this design.'],['customer','عميل','The customer is happy.'],['price','سعر','What is the price?'],['size','مقاس','What size do you need?'],['color','لون','I like this color.'],['comfortable','مريح','These shoes are comfortable.'],['quality','جودة','Quality matters.'],['available','متاح','Is it available?'],['delivery','توصيل','Delivery takes two days.'],['order','طلب / يطلب','I want to order this.'],['message','رسالة','Send me a message.'],['quick','سريع','A quick question.'],['easy','سهل','English is easy with practice.'],['learn','يتعلم','Learn five words a day.'],['remember','يتذكر','Remember this word.'],['forget','ينسى','Do not forget your keys.'],['begin','يبدأ','Begin now, not tomorrow.'],['finish','ينهي / يخلص','Finish your work early.'],['believe','يؤمن / يصدق','Believe in yourself.'],['dream','حلم','Follow your dream.'],['energy','طاقة','You have great energy today.'],['morning','صباح','Good morning, sunshine.'],['tonight','الليلة','See you tonight.'],['always','دائمًا','Always keep going.'],['never','أبدًا','Never give up.'],['together','معًا','We can do it together.'],['beautiful','جميل','What a beautiful day.'],['important','مهم','This is very important.'],['different','مختلف','Try a different way.'],['special','مميز','You are special.'],['happy','سعيد','Be happy today.'],['strong','قوي','You are stronger than you think.'],['smart','ذكي','Work smart, not hard.'],['simple','بسيط','Keep it simple.'],['clear','واضح','Make it clear.'],['ready','جاهز','Are you ready?'],['soon','قريبًا','See you soon.'],['today','النهاردة','Today is your day.'],['tomorrow','بكرة','Tomorrow will be better.'],['water','مية','Drink more water.'],['pray','يصلي','I pray every day.'],['work','شغل / يشتغل','I love my work.'],['study','يذاكر','Study a little every day.'],['rest','يرتاح','Rest and recharge.'],['sleep','ينام','Sleep early tonight.'],['walk','يمشي','Walk for ten minutes.']];
+const PHRASES=[['Small steps every day.','خطوات صغيرة كل يوم'],['You are doing great.','إنتي ماشية صح جدًا'],['One thing at a time.','حاجة واحدة في المرة'],['Believe in yourself.','ثقي في نفسك'],['Today is a new chance.','النهاردة فرصة جديدة'],['Keep going, you are close.','كمّلي، إنتي قربتي'],['Done is better than perfect.','الإنجاز أحسن من الكمال']];
+const dayNum=Math.floor(Date.now()/864e5);
+const daily=[0,1,2,3,4].map(i=>WORDS[(dayNum*5+i)%WORDS.length]);
+const phraseNow={en:PHRASES[dayNum%PHRASES.length][0],ar:PHRASES[dayNum%PHRASES.length][1]};
+let wi=0;
+const curWord=()=>({w:daily[wi][0],m:daily[wi][1],e:daily[wi][2]});
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function showWord(){$('fw').textContent=curWord().w;$('fm').style.display='none';$('fe').style.display='none';
+ $('engProg').textContent='عرفتي '+S.eng.known.length+' كلمة لحد دلوقتي ⭐'}
+function flip(){$('fm').textContent=curWord().m;$('fm').style.display='block';$('fe').textContent=curWord().e;$('fe').style.display='block'}
+function nextWord(){wi=(wi+1)%daily.length;showWord()}
+function knowWord(ok){if(ok&&!S.eng.known.includes(curWord().w)){S.eng.known.push(curWord().w);S.stars++;save(false);renderStars();
+  const g=$('girl');g.className='celebrate';burst();say('كلمة جديدة في جيبك! 🇬🇧⭐');setTimeout(()=>g.className='',1900)}
+ nextWord()}
+let qScore=0,qCount=0;
+function newQuiz(){const w=WORDS[Math.floor(Math.random()*WORDS.length)];
+ const opts=[w,...[...WORDS].sort(()=>Math.random()-.5).filter(x=>x[0]!=w[0]).slice(0,3)].sort(()=>Math.random()-.5);
+ $('quiz').innerHTML='<p>معنى <b dir="ltr">'+w[0]+'</b> إيه؟ <button onclick="speak(\''+w[0]+'\')">🔊</button></p>'+
+  opts.map(o=>`<button class="quizopt" onclick="answerQuiz(this,'${o[1]}','${w[1]}')">${o[1]}</button>`).join('');
+ $('quizScore').textContent=qCount?('نتيجتك: '+qScore+'/'+qCount):''}
+function answerQuiz(btn,pick,right){qCount++;const ok=pick==right;if(ok){qScore++;S.eng.quiz++;S.stars++;save(false);renderStars();burst()}
+ btn.className='quizopt '+(ok?'right':'wrong');say(ok?'صح! برافو 🇬🇧⭐':'قريبة! الصح: '+right);
+ [...$('quiz').querySelectorAll('.quizopt')].forEach(b=>b.disabled=true);
+ $('quizScore').textContent='نتيجتك: '+qScore+'/'+qCount+' — دوسي ابدئي كويز لسؤال جديد'}
+/* ===== باقي البلانر ===== */
 function streak(h){let n=0,d=new Date();while(h.days.includes(d.toISOString().slice(0,10))){n++;d.setDate(d.getDate()-1)}return n}
 function render(){
- document.getElementById('avatar').textContent=S.face+S.acc;
- document.getElementById('hello').textContent=S.name?('أهلًا يا '+S.name+' 👋 يلا نخلّي النهاردة حلو!'):'';
- document.getElementById('name').value=S.name;document.getElementById('notes').value=S.notes;
- const F=['🧕','👩','👧','🦸‍♀️','🧚‍♀️','🐱','🦊','🐰'],A=['⭐','🎀','🌸','👑','🎧','🕶️','🌈','💛'];
- faces.innerHTML=F.map(f=>`<button class="opt ${f==S.face?'sel':''}" onclick="S.face='${f}';save()">${f}</button>`).join('');
- accs.innerHTML=A.map(a=>`<button class="opt ${a==S.acc?'sel':''}" onclick="S.acc='${a}';save()">${a}</button>`).join('');
- habits.innerHTML=S.habits.map((h,i)=>`<div class="item ${h.days.includes(today)?'done':''}"><input type="checkbox" style="flex:0" ${h.days.includes(today)?'checked':''} onchange="toggleHabit(${i},this.checked)"><span class="t">${h.t}</span><span class="streak">🔥 ${streak(h)} يوم</span><button class="del" onclick="S.habits.splice(${i},1);save()">✕</button></div>`).join('')||'<p>لسه مفيش عادات، ضيفي أول واحدة 🌱</p>';
+ $('hijab').setAttribute('fill',S.hijab);$('dress').setAttribute('fill',S.dress);$('accTxt').textContent=S.acc;
+ $('hello').textContent=S.name?('أهلًا يا '+S.name+' 👋 بيري الصغيرة مستنياكي!'):'';
+ $('name').value=S.name;$('notes').value=S.notes;renderStars();
+ const HC=['#ffd21f','#1457d9','#ff8fab','#7bc47f','#b388ff','#ffffff'],DC=['#1457d9','#ffd21f','#ff8fab','#0b2f6e','#7bc47f','#ff7043'];
+ $('hijabs').innerHTML=HC.map(c=>`<button class="opt ${c==S.hijab?'sel':''}" style="background:${c}" onclick="S.hijab='${c}';save()">🧕</button>`).join('');
+ $('dresses').innerHTML=DC.map(c=>`<button class="opt ${c==S.dress?'sel':''}" style="background:${c}" onclick="S.dress='${c}';save()">👗</button>`).join('');
+ $('accs').innerHTML=['⭐','🎀','🌸','👑','🎧','🌈'].map(a=>`<button class="opt ${a==S.acc?'sel':''}" onclick="S.acc='${a}';save()">${a}</button>`).join('');
+ $('habits').innerHTML=S.habits.map((h,i)=>`<div class="item ${h.days.includes(today)?'done':''}"><input type="checkbox" style="flex:0" ${h.days.includes(today)?'checked':''} onchange="toggleHabit(${i},this.checked)"><span class="t">${h.t}</span><span class="streak">🔥 ${streak(h)} يوم</span><button class="del" onclick="S.habits.splice(${i},1);save()">✕</button></div>`).join('')||'<p>لسه مفيش عادات، ضيفي أول واحدة 🌱</p>';
  const ts=[...S.tasks].sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
- tasks.innerHTML=ts.map(t=>{const i=S.tasks.indexOf(t);return `<div class="item ${t.done?'done':''}"><input type="checkbox" style="flex:0" ${t.done?'checked':''} onchange="S.tasks[${i}].done=this.checked;save()"><b>${t.time||''}</b><span class="t">${t.t}</span><button class="del" onclick="S.tasks.splice(${i},1);save()">✕</button></div>`}).join('')||'<p>يومك فاضي، ضيفي أول مهمة ✨</p>';
+ $('tasks').innerHTML=ts.map(t=>{const i=S.tasks.indexOf(t);return `<div class="item ${t.done?'done':''}"><input type="checkbox" style="flex:0" ${t.done?'checked':''} onchange="toggleTask(${i},this.checked)"><b>${t.time||''}</b><span class="t">${t.t}</span><button class="del" onclick="S.tasks.splice(${i},1);save()">✕</button></div>`}).join('')||'<p>يومك فاضي، ضيفي أول مهمة ✨</p>';
  const done=S.tasks.filter(t=>t.done).length,p=S.tasks.length?Math.round(done/S.tasks.length*100):0;
- prog.value=p;progTxt.textContent=S.tasks.length?`خلصتي ${done} من ${S.tasks.length} (${p}%)`:'';
- goals.innerHTML=S.goals.map((g,i)=>`<div class="item ${g.done?'done':''}"><input type="checkbox" style="flex:0" ${g.done?'checked':''} onchange="S.goals[${i}].done=this.checked;save()"><span class="t">🎯 ${g.t}</span><button class="del" onclick="S.goals.splice(${i},1);save()">✕</button></div>`).join('');
+ $('prog').value=p;$('progTxt').textContent=S.tasks.length?`خلصتي ${done} من ${S.tasks.length} (${p}%)`:'';
+ $('goals').innerHTML=S.goals.map((g,i)=>`<div class="item ${g.done?'done':''}"><input type="checkbox" style="flex:0" ${g.done?'checked':''} onchange="S.goals[${i}].done=this.checked;save();if(this.checked)celebrate('${g.t.replace(/'/g,'')}')"><span class="t">🎯 ${g.t}</span><button class="del" onclick="S.goals.splice(${i},1);save()">✕</button></div>`).join('');
 }
-function saveName(){S.name=document.getElementById('name').value.trim();save()}
-function addHabit(){const v=habit.value.trim();if(v){S.habits.push({t:v,days:[]});habit.value='';save()}}
-function toggleHabit(i,on){const h=S.habits[i];h.days=on?[...new Set([...h.days,today])]:h.days.filter(d=>d!=today);save()}
-function addTask(){const v=task.value.trim();if(v){S.tasks.push({t:v,time:time.value,done:false});task.value='';save()}}
-function addGoal(){const v=goal.value.trim();if(v){S.goals.push({t:v,done:false});goal.value='';save()}}
-render();
+function saveName(){S.name=$('name').value.trim();save();say('أهلًا يا '+S.name+' 💙 يلا نبدأ يومنا!')}
+function addHabit(){const v=$('habit').value.trim();if(v){S.habits.push({t:v,days:[]});$('habit').value='';save()}}
+function toggleHabit(i,on){const h=S.habits[i];h.days=on?[...new Set([...h.days,today])]:h.days.filter(d=>d!=today);save();if(on)celebrate(h.t)}
+function addTask(){const v=$('task').value.trim();if(v){S.tasks.push({t:v,time:$('time').value,done:false});$('task').value='';save()}}
+function toggleTask(i,on){S.tasks[i].done=on;save();if(on)celebrate(S.tasks[i].t)}
+function addGoal(){const v=$('goal').value.trim();if(v){S.goals.push({t:v,done:false});$('goal').value='';save()}}
+$('phraseEn').textContent=phraseNow.en;$('phraseAr').textContent=phraseNow.ar;
+render();showWord();
+setInterval(()=>{if(!busy&&Math.random()<.5)say(['أنا هنا مستنياكي 💙','يلا نخلّص حاجة صغيرة؟ ⭐','إنتي قدها يا بطلة 💪','اشربي مية وخدي نفس 💧'][Math.floor(Math.random()*4)])},45000);
 </script></body></html>
